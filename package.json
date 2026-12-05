@@ -1,0 +1,23 @@
+{
+  "name": "@local/daily-notes-dsh",
+  "version": "0.1.0",
+  "description": "A local-first workspace journal with user-confirmed labels.",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "journal.mjs", "polish.mjs", "html.mjs", "library.mjs", "store.mjs", "classification.mjs", "models.mjs", "settings.json", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
+  "scripts": { "test": "node --test classification.test.mjs journal.test.mjs store.test.mjs polish.test.mjs html.test.mjs library.test.mjs" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}
